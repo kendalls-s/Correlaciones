@@ -1,0 +1,104 @@
+---
+output:
+  html_document: default
+  pdf_document: default
+---
+# Correlaciones - Introducción a la Estadística
+### Andrey Calderon V. y Kendall Solano S.
+
+=================================================================================================================
+
+#### Ejercicio 1: Tamaño de casinos e ingresos
+
+    
+```{r}
+tamano <- c(160, 227, 140, 144, 161, 147, 141)
+ganancias <- c(189, 157, 140, 127, 123, 106, 101)
+
+plot(tamano, ganancias,
+     main = "Relación entre Tamaño y Ganancias",
+     xlab = "Tamaño (miles de pies cuadrados)",
+     ylab = "Ganancias (millones de dólares)",
+     pch = 19, col = "blue")
+
+modelo <- lm(ganancias ~ tamano)
+abline(modelo, col = "red", lwd = 2)
+
+cor(tamano, ganancias)
+```
+
+
+*Conclusión*:
+No hay evidencia suficiente para sustentar una correlación lineal fuerte
+entre el tamaño de los casinos y sus ganancias. El coeficiente (≈0.44)
+indica relación positiva débil.
+
+------------------------------------------------------------------------
+
+#### Ejercicio 2: Tarifas aéreas
+
+```{r}
+    dias30 <- c(244, 260, 264, 264, 278, 318, 280)
+    unDia  <- c(456, 614, 567, 943, 628, 1088, 536)
+
+    correlacion <- cor(dias30, unDia)
+    cor.test(dias30, unDia)
+
+    plot(dias30, unDia,
+         main = "Relación entre precios (30 días vs 1 día)",
+         xlab = "Precio con 30 días de anticipación (USD)",
+         ylab = "Precio con 1 día de anticipación (USD)",
+         pch = 19, col = "blue")
+
+    modelo <- lm(unDia ~ dias30)
+    abline(modelo, col = "red", lwd = 2)
+```
+
+*Conclusión*:
+Sí existe evidencia suficiente para sustentar la afirmación de una correlación lineal entre los precios de boletos comprados con 30 días de anticipación y los precios comprados con un día de anticipación.El coeficiente de correlación obtenido (r ≈ 0.71) indica una relación lineal positiva y relativamente fuerte entre ambas variables.
+
+------------------------------------------------------------------------
+
+#### Ejercicio 3: Pasajeros y espacios de estacionamiento
+
+```{r}
+    pasajeros <- c(3453, 1350, 1126, 3120, 2641, 277, 579, 2532)
+    espacios <- c(1653, 676, 294, 950, 1216, 179, 466, 1454)
+
+    plot(pasajeros, espacios,
+         main = "Relación entre Pasajeros y Espacios de Estacionamiento",
+         xlab = "Número de pasajeros",
+         ylab = "Número de espacios de estacionamiento",
+         pch = 19, col = "blue")
+
+    modelo <- lm(espacios ~ pasajeros)
+    abline(modelo, col = "red", lwd = 2)
+
+    cor(pasajeros, espacios)
+```
+
+*Conclusión*:
+Sí existe evidencia suficiente para sustentar la afirmación de una correlación lineal entre el número de pasajeros y el número de espacios de estacionamiento. El coeficiente de correlación obtenido (r ≈ 0.96) indica una relación lineal positiva muy fuerte entre ambas variables en las diferentes estaciones del Metro-North.
+
+
+------------------------------------------------------------------------
+
+#### Ejercicio 4: Costos de reparación de automóviles
+
+```{r}
+    choques_frontales <- c(936, 978, 2252, 1032, 3911, 4312, 3469)
+    choques_traseros <- c(1480, 1202, 802, 3191, 1122, 739, 2767)
+
+    plot(choques_frontales, choques_traseros,
+         main = "Relación entre Costos de Reparación (Frontales vs Traseros)",
+         xlab = "Costo de reparación choques frontales (USD)",
+         ylab = "Costo de reparación choques traseros (USD)",
+         pch = 19, col = "blue")
+
+    modelo <- lm(choques_traseros ~ choques_frontales)
+    abline(modelo, col = "red", lwd = 2)
+
+    cor(choques_frontales, choques_traseros)
+```
+*Conclusión*:
+No hay evidencia suficiente para sustentar la afirmación de una correlación lineal entre los costos de reparación de choques frontales y traseros. El coeficiente de correlación obtenido (r ≈ 0.20) indica una relación muy débil, lo que sugiere que los costos de reparación de choques frontales no predicen de manera confiable los costos de reparación de choques traseros.
